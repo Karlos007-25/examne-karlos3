@@ -1,3 +1,4 @@
+
 name: Compilar gimnasio
 
 on:
@@ -24,3 +25,4 @@ jobs:
 
       - name: Ejecutar
         run: java -cp out Main
+
