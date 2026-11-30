@@ -8,6 +8,7 @@ public class Main {
 
 
 
+System.out.println("Gimnasio FitMar - Centro Dénia");
 
         List<Tarifa> socios = new ArrayList<>();
         socios.add(new TarifaBasica("S-101", 30));
