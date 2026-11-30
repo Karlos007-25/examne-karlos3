@@ -1,30 +1,28 @@
-### IntelliJ IDEA ###
-out/
-!**/src/main/**/out/
-!**/src/test/**/out/
-.kotlin
+name: Compilar gimnasio
 
-### Eclipse ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v5
 
-### VS Code ###
-.vscode/
+      - name: Instalar Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
 
-### Mac OS ###
-.DS_Store
+      - name: Compilar
+        run: javac -d out src/*.java
+
+      - name: Ejecutar
+        run: java -cp out Main
+.idea/
+*.iml
